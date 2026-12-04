@@ -6,3 +6,29 @@ available in the app when your plugin is enabled.
 If your plugin does not need CSS, delete this file.
 
 */
+.checklist-handle {
+    position: absolute;
+    margin-left: -1.4em;
+    text-indent: 0;
+    cursor: grab;
+    opacity: 0.4;
+    user-select: none;
+    touch-action: none;
+}
+.checklist-handle:hover { opacity: 1; }
+.checklist-dragging { opacity: 0.3; }
+.checklist-ghost {
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0.6;
+    background: var(--background-primary, #fff);
+    color: var(--text-normal, #222);
+}
+.checklist-drop-line {
+    position: fixed;
+    z-index: 1001;
+    pointer-events: none;
+    height: 2px;
+    background: var(--interactive-accent, #7c3aed);
+}

@@ -11,15 +11,17 @@ import {
 	MyPluginSettings,
 	SampleSettingTab,
 } from './settings';
+import { ExampleView, VIEW_TYPE_EXAMPLE } from './ViewEx';
+import { ChecklistOrganizer } from './ChecklistOrganizer';
 
 // Remember to rename these classes and interfaces!
 
 /**
  * The plugin's entry point. Obsidian creates one instance of this class
- * when the plugin is enabled and calls {@link MyPlugin.onload}.
+ * when the plugin is enabled and calls {@link ObsidianProductivityPlugin.onload}.
  */
-export default class MyPlugin extends Plugin {
-	/** The current settings, loaded in {@link MyPlugin.onload}. */
+export default class ObsidianProductivityPlugin extends Plugin {
+	/** The current settings, loaded in {@link ObsidianProductivityPlugin.onload}. */
 	settings!: MyPluginSettings;
 
 	/**
@@ -31,10 +33,41 @@ export default class MyPlugin extends Plugin {
 		await this.loadSettings();
 
 		// This creates an icon in the left ribbon.
-		this.addRibbonIcon('dice', 'Sample', (_evt: MouseEvent) => {
+		this.addRibbonIcon('rabbit', 'Bunny Productivity', (_evt: MouseEvent) => {
 			// Called when the user clicks the icon.
-			new Notice('This is a notice!');
+			new Notice('This is a notice heyy!');
 		});
+
+		const checklistOrganizer = new ChecklistOrganizer(this);
+		checklistOrganizer.register();
+		// this.registerDomEvent(activeDocument, 'click', (_evt: MouseEvent) => {
+		// 	new Notice('Click');
+		// });
+
+		// this.registerView(
+		// 	VIEW_TYPE_EXAMPLE,
+		// 	(leaf) => new ExampleView(leaf)
+		// );
+
+		// this.addRibbonIcon('layout-dashboard', 'Open React View', async () => {
+		// 	const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE_EXAMPLE);
+
+		// 	// If the view is already open, close it
+		// 	if (leaves.length > 0) {
+		// 		leaves.forEach((leaf) => leaf.detach());
+		// 		return;
+		// 	}
+		// 	// otherwise, open the view in a new leaf
+		// 	const leaf = this.app.workspace.getRightLeaf(false);
+
+		// 	if (leaf) {
+		// 		await leaf.setViewState({
+		// 		type: VIEW_TYPE_EXAMPLE,
+		// 		active: true,
+		// 	});
+		// 		this.app.workspace.revealLeaf(leaf);
+		// 	}
+		// });
 
 		// This adds a status bar item to the bottom of the app. Does not work on mobile apps.
 		const statusBarItemEl = this.addStatusBarItem();
@@ -86,9 +119,9 @@ export default class MyPlugin extends Plugin {
 
 		// If the plugin hooks up any global DOM events (on parts of the app that doesn't belong to this plugin)
 		// Using this function will automatically remove the event listener when this plugin is disabled.
-		this.registerDomEvent(activeDocument, 'click', (_evt: MouseEvent) => {
-			new Notice('Click');
-		});
+		// this.registerDomEvent(activeDocument, 'click', (_evt: MouseEvent) => {
+		// 	new Notice('Click');
+		// });
 
 		// When registering intervals, this function will automatically clear the interval when the plugin is disabled.
 		this.registerInterval(
